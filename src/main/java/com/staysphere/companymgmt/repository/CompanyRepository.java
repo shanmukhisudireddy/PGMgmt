@@ -6,6 +6,8 @@ import com.staysphere.companymgmt.entity.Company;
 
 import java.util.Optional;
 import java.util.UUID;
+import java.util.List;
+
 
 public interface CompanyRepository extends JpaRepository<Company, Long>{
 
@@ -14,5 +16,7 @@ public interface CompanyRepository extends JpaRepository<Company, Long>{
     Optional<Company> findByCompanyCode(String companyCode);
 
     Optional<Company> findByTenantId(UUID tenantId);
+
+    Optional<Company> findByCompanyName(String companyName);
     
 }

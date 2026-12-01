@@ -1,4 +1,4 @@
-package com.staysphere.tenant;
+package com.staysphere.tenant.service;
 
 import com.staysphere.companymgmt.entity.Company;
 import com.staysphere.tenant.entity.TenantProvisioning;

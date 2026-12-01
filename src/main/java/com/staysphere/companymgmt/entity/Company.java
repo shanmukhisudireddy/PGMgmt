@@ -21,6 +21,10 @@ import jakarta.persistence.*;
         @UniqueConstraint(
             name = "uk_database_name",
             columnNames = "database_name"
+        ),
+        @UniqueConstraint (
+            name = "uk_company_name",
+            columnNames = "company_name"
         )
     }
 )
@@ -35,9 +39,10 @@ public class Company {
 
     private UUID tenantId;
 
+    @Column (nullable = false, unique = true)
     private String companyName;
     
-    @Column
+    @Column(nullable = false, updatable = false)
     private String companyCode;
 
     @Column(name = "database_name")

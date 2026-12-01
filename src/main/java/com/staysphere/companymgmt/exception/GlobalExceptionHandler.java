@@ -76,4 +76,13 @@ public class GlobalExceptionHandler {
         exception.getMessage(), groupedErrors);
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(response);
     }
+
+    @ExceptionHandler (CompanyNameExistsException.class)
+    public ResponseEntity<ApiErrorResponse> CompanyNameExistsException(CompanyNameExistsException exception){
+        Map<String, List<String>> groupedErrors = Map.of();
+    ApiErrorResponse response = new ApiErrorResponse(Instant.now(), HttpStatus.NOT_ACCEPTABLE.value(),
+        HttpStatus.NOT_ACCEPTABLE.getReasonPhrase(),
+        exception.getMessage(), groupedErrors);
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(response);
+    }
 }
